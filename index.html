@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Christodoulos Lykourinou · AI R&amp;D Engineer</title>
+<meta name="description" content="AI R&amp;D Engineer at Airbus Defence and Space. LLMs, RAG, AI evaluation and federated learning, from research prototype towards operational maturity. M.Sc. TUM.">
+<meta name="theme-color" content="#0d1b2e">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Christodoulos Lykourinou · AI R&amp;D Engineer">
+<meta property="og:description" content="Building LLM and RAG systems for mission-critical applications at Airbus Defence and Space. M.Sc. TUM.">
+<meta property="og:url" content="https://chrislyk.github.io/">
+<meta property="og:image" content="https://chrislyk.github.io/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Christodoulos Lykourinou, AI R&amp;D Engineer">
+<meta property="og:site_name" content="Christodoulos Lykourinou">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1b2e'/%3E%3Ctext x='32' y='42' font-family='Helvetica,Arial,sans-serif' font-size='28' font-weight='700' fill='%2378b4ff' text-anchor='middle'%3ECL%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #f4f6fa;
+    --card: #ffffff;
+    --ink: #0d1b2e;
+    --ink-2: #44526a;
+    --ink-3: #5f6c84;
+    --line: #e3e8f0;
+    --accent: #1f6feb;
+    --accent-ink: #ffffff;
+    --accent-soft: #e8f0fe;
+    --hero-1: #0d1b2e;
+    --hero-2: #14325c;
+    --chip: #eef2f8;
+    --shadow: 0 1px 2px rgba(13,27,46,.06), 0 8px 24px rgba(13,27,46,.06);
+    --radius: 16px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0a1220;
+      --card: #111c2e;
+      --ink: #e8eef8;
+      --ink-2: #b4c0d4;
+      --ink-3: #8593ab;
+      --line: #1f2d45;
+      --accent: #5b9dff;
+      --accent-ink: #06101f;
+      --accent-soft: #15284a;
+      --hero-1: #0b1830;
+      --hero-2: #173a6b;
+      --chip: #182740;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 0 16px 48px; }
+
+  /* Event banner (shown only when the QR link carries ?r=rebrain) */
+  .event {
+    display: none; margin: 12px 0 0; padding: 10px 14px; border-radius: 12px;
+    background: var(--accent-soft); color: var(--ink); font-size: 14px;
+  }
+  .event.on { display: flex; gap: 10px; align-items: center; }
+  .event b { font-weight: 650; }
+
+  /* Hero */
+  .hero {
+    margin-top: 12px; border-radius: 20px; overflow: hidden; box-shadow: var(--shadow);
+    background: var(--card);
+  }
+  .hero-top {
+    position: relative; padding: 22px 20px 18px;
+    background:
+      radial-gradient(120% 140% at 100% 0%, rgba(91,157,255,.35) 0%, rgba(91,157,255,0) 55%),
+      linear-gradient(135deg, var(--hero-1), var(--hero-2));
+    color: #fff;
+  }
+  .hero-row { display: flex; gap: 16px; align-items: center; }
+  .avatar {
+    width: 92px; height: 92px; flex: none; border-radius: 22px; object-fit: cover;
+    object-position: 50% 30%; border: 3px solid rgba(255,255,255,.9); background: #2a3a55;
+  }
+  h1 { margin: 0; font-size: 24px; line-height: 1.15; letter-spacing: -.01em; font-weight: 750; }
+  .role { margin: 4px 0 0; font-size: 15px; color: #cfe0ff; font-weight: 550; }
+  .where { margin: 2px 0 0; font-size: 13.5px; color: #c3d4f2; }
+  .print-only { display: none; }
+  .pitch {
+    margin: 16px 0 0; font-size: 16.5px; line-height: 1.45; color: #f2f6ff; font-weight: 450;
+  }
+  .pitch strong { color: #fff; font-weight: 650; }
+
+  /* CTAs */
+  .ctas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 16px; }
+  .btn {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 48px; padding: 10px 12px; border-radius: 12px; font-weight: 600; font-size: 15px;
+    border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer;
+    font-family: inherit; text-decoration: none !important;
+  }
+  .btn svg { width: 18px; height: 18px; flex: none; }
+  .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+  .btn:active { transform: translateY(1px); }
+
+  /* Sections */
+  section { margin-top: 22px; }
+  h2 {
+    margin: 0 0 10px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--ink-3); font-weight: 700;
+  }
+  .card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px; }
+
+  /* At a glance */
+  .glance { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .tile { background: var(--card); border-radius: 14px; box-shadow: var(--shadow); padding: 12px 14px; }
+  .tile .k { font-size: 12px; color: var(--ink-3); font-weight: 650; text-transform: uppercase; letter-spacing: .06em; }
+  .tile .v { margin-top: 3px; font-size: 15px; font-weight: 620; line-height: 1.3; }
+  .tile .s { margin-top: 2px; font-size: 13px; color: var(--ink-2); line-height: 1.35; }
+
+  /* What I build */
+  .builds { display: grid; gap: 10px; }
+  .build { display: flex; gap: 12px; align-items: flex-start; }
+  .build .ic {
+    flex: none; width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center;
+    background: var(--accent-soft); color: var(--accent);
+  }
+  .build .ic svg { width: 20px; height: 20px; }
+  .build h3 { margin: 0; font-size: 15.5px; font-weight: 650; }
+  .build p { margin: 2px 0 0; font-size: 14px; color: var(--ink-2); }
+
+  /* Logos strip */
+  .orgs { display: flex; flex-wrap: wrap; gap: 6px 8px; }
+  .org {
+    font-size: 13.5px; font-weight: 620; padding: 6px 10px; border-radius: 999px;
+    background: var(--chip); color: var(--ink);
+  }
+
+  /* Timeline */
+  .tl { list-style: none; margin: 0; padding: 0; }
+  .tl > li { position: relative; padding: 0 0 14px 20px; }
+  .tl > li:last-child { padding-bottom: 0; }
+  .tl > li::before {
+    content: ""; position: absolute; left: 4px; top: 8px; bottom: -8px; width: 2px; background: var(--line);
+  }
+  .tl > li:last-child::before { display: none; }
+  .tl > li::after {
+    content: ""; position: absolute; left: 0; top: 5px; width: 10px; height: 10px; border-radius: 50%;
+    background: var(--card); border: 2px solid var(--accent);
+  }
+  .tl > li.now::after { background: var(--accent); }
+  .tl .when { font-size: 12.5px; color: var(--ink-3); font-weight: 600; }
+  .tl .what { font-size: 15.5px; font-weight: 650; line-height: 1.3; margin-top: 1px; }
+  .tl .org-n { font-size: 14px; color: var(--ink-2); }
+  details { margin-top: 0; }
+  summary {
+    cursor: pointer; font-size: 13.5px; color: var(--accent); font-weight: 600; list-style: none;
+    display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding-right: 12px;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "›"; display: inline-block; transition: transform .15s; font-size: 16px; line-height: 1; }
+  details[open] summary::after { transform: rotate(90deg); }
+  details ul { margin: 6px 0 0; padding-left: 18px; font-size: 14px; color: var(--ink-2); }
+  details li { margin: 3px 0; }
+
+  /* Skills */
+  .skills { display: grid; gap: 12px; }
+  .skills .g { font-size: 13px; font-weight: 650; color: var(--ink-2); margin-bottom: 6px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { font-size: 13px; padding: 4px 9px; border-radius: 8px; background: var(--chip); color: var(--ink); }
+
+  .edu h3 { margin: 0; font-size: 15.5px; font-weight: 650; }
+  .edu .meta { font-size: 13.5px; color: var(--ink-2); }
+  .edu p { margin: 6px 0 0; font-size: 14px; color: var(--ink-2); }
+  .edu + .edu { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+
+  .langs { display: flex; flex-wrap: wrap; gap: 8px; }
+  .lang { flex: 1 1 140px; }
+  .lang b { display: block; font-size: 15px; }
+  .lang span { font-size: 13px; color: var(--ink-2); }
+
+  footer { margin-top: 28px; text-align: center; font-size: 13px; color: var(--ink-3); }
+  footer .ctas { padding: 0 0 14px; }
+
+  .toast {
+    position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px); opacity: 0;
+    background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 10px; font-size: 14px;
+    transition: all .2s; pointer-events: none;
+  }
+  .toast.on { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (min-width: 560px) {
+    .glance { grid-template-columns: repeat(4, 1fr); }
+    .ctas { grid-template-columns: repeat(4, 1fr); }
+    h1 { font-size: 28px; }
+    .avatar { width: 108px; height: 108px; }
+  }
+
+  @media (max-width: 359px) {
+    .hero-top { padding: 18px 16px 16px; }
+    .hero-row { gap: 12px; }
+    .avatar { width: 72px; height: 72px; border-radius: 18px; }
+    h1 { font-size: 21px; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal { animation: up .45s ease-out both; }
+    .reveal:nth-of-type(2) { animation-delay: .05s; }
+    .reveal:nth-of-type(3) { animation-delay: .1s; }
+    @keyframes up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  }
+
+  /* Print / PDF */
+  @media print {
+    @page { size: A4; margin: 14mm 14mm; }
+    :root { --bg: #fff; --card: #fff; --shadow: none; --chip: #f0f3f8; }
+    body { font-size: 11pt; }
+    .wrap { max-width: none; padding: 0; }
+    .event, .ctas, .no-print, .toast { display: none !important; }
+    .hero { box-shadow: none; border: 1px solid var(--line); }
+    .hero-top { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .card, .tile { border: 1px solid var(--line); }
+    section { margin-top: 12px; }
+    h2 { break-after: avoid; }
+    .tile, .build, .edu, .tl > li, .skills > div { break-inside: avoid; }
+    .card { -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+    section[aria-labelledby="h-glance"] { display: none; }
+    .print-only { display: block; margin: 3px 0 0; font-size: 12.5px; color: #cfe0ff; }
+    .hero-top a { color: #fff; }
+    footer { display: none; }
+    html { zoom: .86; }
+    .card { padding: 10px 14px; }
+    .tl > li { padding-bottom: 8px; }
+    .skills { gap: 8px; }
+    .chip { padding: 2px 7px; }
+    .hero-top { padding: 16px 18px 14px; }
+    summary { display: none; }
+    .reveal { animation: none !important; }
+    a { color: var(--ink); }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <div class="event" id="event" role="status">
+    <span aria-hidden="true">👋</span>
+    <span>Great to meet you at <b>Rebrain Greece Munich</b>. Here's the 30-second version.</span>
+  </div>
+
+  <header class="hero reveal">
+    <div class="hero-top">
+      <div class="hero-row">
+        <img class="avatar" src="photo.jpg" width="108" height="108" alt="Portrait of Christodoulos Lykourinou">
+        <div>
+          <h1>Christodoulos Lykourinou</h1>
+          <p class="role">AI R&amp;D Engineer · Airbus Defence and Space</p>
+          <p class="where">Munich, Germany</p>
+          <p class="print-only">chrislykour@gmail.com · linkedin.com/in/christodoulos-lykour · chrislyk.github.io</p>
+        </div>
+      </div>
+      <p class="pitch">I build <strong>LLM and RAG systems</strong> for mission-critical applications, with <strong>evaluation for reliability and factual grounding</strong>, and help move research prototypes towards operational maturity.</p>
+    </div>
+    <nav class="ctas" aria-label="Contact">
+      <a class="btn primary" href="https://www.linkedin.com/in/christodoulos-lykour" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.06c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.77 2.5 4.77 5.75v5.7h-4v-5.05c0-1.2-.02-2.75-1.7-2.75-1.7 0-1.95 1.3-1.95 2.66v5.14h-4z"/></svg>
+        LinkedIn
+      </a>
+      <a class="btn" id="mail" href="mailto:chrislykour@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        Email me
+      </a>
+      <a class="btn" href="christodoulos-lykourinou.vcf" type="text/vcard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5.5 6.5-5.5s5.7 2.1 6.5 5.5"/><path d="M19 8v6M16 11h6"/></svg>
+        Save contact
+      </a>
+      <a class="btn" href="Christodoulos_Lykourinou_CV.pdf" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M12 12v6M9 15l3 3 3-3"/></svg>
+        CV (PDF)
+      </a>
+    </nav>
+  </header>
+
+  <section aria-labelledby="h-glance">
+    <h2 id="h-glance">At a glance</h2>
+    <div class="glance">
+      <div class="tile">
+        <div class="k">Experience</div>
+        <div class="v">Since 2017</div>
+        <div class="s">Data engineering → cloud → ML &amp; GenAI</div>
+      </div>
+      <div class="tile">
+        <div class="k">Worked at</div>
+        <div class="v">Airbus · CERN · Accenture</div>
+        <div class="s">+ ProSiebenSat.1, Agile Robots, Urgrow</div>
+      </div>
+      <div class="tile">
+        <div class="k">Education</div>
+        <div class="v">M.Sc. TUM</div>
+        <div class="s">Data Engineering &amp; Analytics</div>
+      </div>
+      <div class="tile">
+        <div class="k">Languages</div>
+        <div class="v">Greek · English · German</div>
+        <div class="s">Native · C1 · B1 (in progress)</div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-build">
+    <h2 id="h-build">What I build</h2>
+    <div class="card builds">
+      <div class="build">
+        <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v10H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg></div>
+        <div>
+          <h3>LLM &amp; RAG systems</h3>
+          <p>Backends that bring LLMs into mission-critical applications: document processing, vector retrieval and LLM inference for technical knowledge access.</p>
+        </div>
+      </div>
+      <div class="build">
+        <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></div>
+        <div>
+          <h3>AI evaluation &amp; reliability</h3>
+          <p>Evaluation frameworks for AI reliability, factual grounding and system performance. Also investigating agentic workflows, enterprise AI assistants and local AI deployment.</p>
+        </div>
+      </div>
+      <div class="build">
+        <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="18" r="2.2"/><circle cx="19" cy="18" r="2.2"/><path d="M11 7 6 16M13 7l5 9M7.2 18h9.6"/></svg></div>
+        <div>
+          <h3>Distributed &amp; federated learning</h3>
+          <p>Federated learning pipelines for distributed and edge environments; contributing to European research on swarm-based autonomous systems.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-exp">
+    <h2 id="h-exp">Experience</h2>
+    <div class="card">
+      <ol class="tl">
+        <li class="now">
+          <div class="when">Mar 2025 – present · Manching, DE</div>
+          <div class="what">Mission Systems Machine Learning Engineer</div>
+          <div class="org-n">Airbus Defence and Space</div>
+          <details>
+            <summary>Details</summary>
+            <ul>
+              <li>Design AI-driven backend systems integrating LLMs into mission-critical applications.</li>
+              <li>Develop RAG pipelines combining document processing, vector retrieval and LLM inference for technical knowledge access.</li>
+              <li>Develop evaluation frameworks for AI reliability, factual grounding and system performance.</li>
+              <li>Investigate agentic AI workflows, enterprise AI assistants and local AI deployment approaches.</li>
+              <li>Implement federated learning pipelines for distributed and edge environments; contribute to European research on swarm-based autonomous systems.</li>
+              <li>Contribute to prototype development, system integration and validation towards TRL 3–6.</li>
+              <li>Supervise and mentor students on AI research and engineering; contribute to technical roadmaps, project planning and technology assessment.</li>
+            </ul>
+          </details>
+        </li>
+        <li>
+          <div class="when">Mar 2024 – Jun 2024 · Manching, DE</div>
+          <div class="what">Data Scientist (working student)</div>
+          <div class="org-n">Airbus Defence and Space</div>
+          <details>
+            <summary>Details</summary>
+            <ul>
+              <li>Developed ML solutions for distributed environments (federated learning).</li>
+              <li>Applied probabilistic learning methods for robust model behaviour.</li>
+              <li>Contributed to end-to-end system design and implementation (Python, PyTorch).</li>
+            </ul>
+          </details>
+        </li>
+        <li>
+          <div class="when">May 2022 – Sep 2023 · Unterföhring, DE</div>
+          <div class="what">Data Scientist (working student &amp; internship)</div>
+          <div class="org-n">ProSiebenSat.1 Media SE</div>
+          <details>
+            <summary>Details</summary>
+            <ul>
+              <li>Built and maintained data pipelines and backend services on AWS.</li>
+              <li>Implemented ML pipelines and evaluation workflows (MLflow, Metaflow).</li>
+              <li>Designed data processing systems using PySpark and SparkSQL.</li>
+            </ul>
+          </details>
+        </li>
+        <li>
+          <div class="when">Aug 2021 – Apr 2022 · Munich, DE</div>
+          <div class="what">Cloud Data Engineer (working student)</div>
+          <div class="org-n">Urgrow GmbH</div>
+          <details>
+            <summary>Details</summary>
+            <ul>
+              <li>Designed microservice-based data architectures and real-time pipelines.</li>
+              <li>Led a small team to implement scalable backend data solutions.</li>
+            </ul>
+          </details>
+        </li>
+        <li>
+          <div class="when">Oct 2017 – Aug 2021</div>
+          <div class="what">Earlier experience</div>
+          <div class="org-n">Agile Robots SE (Cloud Data Engineer) · Accenture Greece (Data Engineer) · General Military Hospital (Database Administrator) · CERN (Technical Student)</div>
+          <details>
+            <summary>Details</summary>
+            <ul>
+              <li>Developed backend systems, data pipelines and distributed processing solutions (Python, Spark, Java).</li>
+            </ul>
+          </details>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-skills">
+    <h2 id="h-skills">Core skills</h2>
+    <div class="card skills">
+      <div>
+        <div class="g">Generative AI</div>
+        <div class="chips"><span class="chip">LLMs</span><span class="chip">RAG</span><span class="chip">Agentic workflows</span><span class="chip">Document processing</span><span class="chip">Vector search</span><span class="chip">Model evaluation</span></div>
+      </div>
+      <div>
+        <div class="g">Machine learning</div>
+        <div class="chips"><span class="chip">PyTorch</span><span class="chip">TensorFlow</span><span class="chip">Federated learning</span><span class="chip">Probabilistic ML</span></div>
+      </div>
+      <div>
+        <div class="g">Software &amp; architecture</div>
+        <div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">Java</span><span class="chip">Spring</span><span class="chip">REST APIs</span><span class="chip">Microservices</span><span class="chip">Testing</span><span class="chip">Git</span><span class="chip">CI/CD</span></div>
+      </div>
+      <div>
+        <div class="g">Data &amp; infrastructure</div>
+        <div class="chips"><span class="chip">FAISS</span><span class="chip">Apache Spark</span><span class="chip">PySpark</span><span class="chip">SQL</span><span class="chip">NoSQL</span><span class="chip">AWS</span><span class="chip">Azure Functions</span><span class="chip">Containers</span><span class="chip">Distributed systems</span></div>
+      </div>
+      <div>
+        <div class="g">Technical coordination</div>
+        <div class="chips"><span class="chip">Student mentoring</span><span class="chip">Technology assessment</span><span class="chip">Technical planning</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-edu">
+    <h2 id="h-edu">Education</h2>
+    <div class="card">
+      <div class="edu">
+        <h3>M.Sc. Data Engineering and Analytics</h3>
+        <div class="meta">Technical University of Munich (TUM) · Oct 2020 – Aug 2024</div>
+        <p>Focus: distributed systems, cloud computing, data engineering and mathematical foundations of AI. Thesis: <em>Lightweight Cloud Containers for Data Processing</em>. Research: quantifying the noisy-neighbours problem in the cloud.</p>
+      </div>
+      <div class="edu">
+        <h3>Bachelor in Information Technologies and Communications</h3>
+        <div class="meta">University of Piraeus, Greece · Sep 2012 – Jun 2018</div>
+        <p>Thesis: <em>Cleaning and Prediction of Trajectory Data</em>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-lang">
+    <h2 id="h-lang">Languages</h2>
+    <div class="card langs">
+      <div class="lang"><b>Greek</b><span>Mother tongue</span></div>
+      <div class="lang"><b>English</b><span>C1 · business fluent</span></div>
+      <div class="lang"><b>German</b><span>B1 · in progress</span></div>
+    </div>
+  </section>
+
+  <footer>
+    <nav class="ctas no-print" aria-label="Contact again">
+      <a class="btn primary" id="mail2" href="mailto:chrislykour@gmail.com">Email me</a>
+      <button class="btn" id="share" type="button">Share this page</button>
+    </nav>
+    <div>chrislyk.github.io · Updated Nov 2026</div>
+  </footer>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+  (function () {
+    var q = new URLSearchParams(location.search);
+    var ref = (q.get('r') || '').toLowerCase();
+    if (ref === 'rebrain') {
+      document.getElementById('event').classList.add('on');
+      var subj = encodeURIComponent('Rebrain Greece Munich: follow-up');
+      ['mail', 'mail2'].forEach(function (id) {
+        document.getElementById(id).href = 'mailto:chrislykour@gmail.com?subject=' + subj;
+      });
+    }
+    // Expand all details for print / PDF export
+    function openAll() { document.querySelectorAll('details').forEach(function (d) { d.open = true; }); }
+    if (q.has('print')) openAll();
+    window.addEventListener('beforeprint', openAll);
+
+    var toast = document.getElementById('toast');
+    function say(msg) { toast.textContent = msg; toast.classList.add('on'); setTimeout(function () { toast.classList.remove('on'); }, 1800); }
+    document.getElementById('share').addEventListener('click', function () {
+      var url = 'https://chrislyk.github.io/';
+      if (navigator.share) {
+        navigator.share({ title: 'Christodoulos Lykourinou · AI R&D Engineer', url: url }).catch(function () {});
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(url).then(function () { say('Link copied'); });
+      } else {
+        say(url);
+      }
+    });
+  })();
+</script>
+</body>
+</html>
