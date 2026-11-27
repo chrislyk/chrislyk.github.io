@@ -1,14 +1,16 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
 <title>Christodoulos Lykourinou · AI R&amp;D Engineer</title>
-<meta name="description" content="AI R&amp;D Engineer at Airbus Defence and Space. LLMs, RAG, AI evaluation and federated learning, from research prototype towards operational maturity. M.Sc. TUM.">
+<meta name="description" content="AI R&amp;D Engineer at Airbus Defence and Space. Agentic AI workflows, RAG, AI evaluation and federated learning, from research prototype towards operational maturity. M.Sc. TUM.">
 <meta name="theme-color" content="#0d1b2e">
+<link rel="canonical" href="https://chrislyk.github.io/">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Christodoulos Lykourinou · AI R&amp;D Engineer">
-<meta property="og:description" content="Building LLM and RAG systems for mission-critical applications at Airbus Defence and Space. M.Sc. TUM.">
+<meta property="og:description" content="AI R&amp;D Engineer at Airbus Defence and Space. Agentic AI workflows, RAG, AI evaluation and federated learning, from research prototype towards operational maturity. M.Sc. TUM.">
 <meta property="og:url" content="https://chrislyk.github.io/">
 <meta property="og:image" content="https://chrislyk.github.io/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -97,7 +99,7 @@
   .pitch strong { color: #fff; font-weight: 650; }
 
   /* CTAs */
-  .ctas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 16px; }
+  .ctas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 16px; }
   .btn {
     display: flex; align-items: center; justify-content: center; gap: 8px;
     min-height: 48px; padding: 10px 12px; border-radius: 12px; font-weight: 600; font-size: 15px;
@@ -182,10 +184,10 @@
   .langs { display: flex; flex-wrap: wrap; gap: 8px; }
   .lang { flex: 1 1 140px; }
   .lang b { display: block; font-size: 15px; }
-  .lang span { font-size: 13px; color: var(--ink-2); }
+  .lang > span { font-size: 13px; color: var(--ink-2); }
 
   footer { margin-top: 28px; text-align: center; font-size: 13px; color: var(--ink-3); }
-  footer .ctas { padding: 0 0 14px; }
+  footer .ctas { padding: 0 0 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 440px; margin: 0 auto; }
 
   .toast {
     position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px); opacity: 0;
@@ -196,7 +198,7 @@
 
   @media (min-width: 560px) {
     .glance { grid-template-columns: repeat(4, 1fr); }
-    .ctas { grid-template-columns: repeat(4, 1fr); }
+    .ctas { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     h1 { font-size: 28px; }
     .avatar { width: 108px; height: 108px; }
   }
@@ -206,6 +208,7 @@
     .hero-row { gap: 12px; }
     .avatar { width: 72px; height: 72px; border-radius: 18px; }
     h1 { font-size: 21px; }
+    .btn { padding: 10px 8px; gap: 6px; font-size: 14px; text-align: center; }
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -228,6 +231,7 @@
     section { margin-top: 12px; }
     h2 { break-after: avoid; }
     .tile, .build, .edu, .tl > li, .skills > div { break-inside: avoid; }
+    .tl > li.now { break-inside: auto; }
     .card { -webkit-box-decoration-break: clone; box-decoration-break: clone; }
     section[aria-labelledby="h-glance"] { display: none; }
     .print-only { display: block; margin: 3px 0 0; font-size: 12.5px; color: #cfe0ff; }
@@ -243,10 +247,48 @@
     .reveal { animation: none !important; }
     a { color: var(--ink); }
   }
+
+  /* Language toggle */
+  html[data-lang="en"] .l-el, html[data-lang="el"] .l-en { display: none !important; }
+  .topbar { display: flex; justify-content: flex-end; align-items: center; gap: 8px; margin-top: 12px; }
+  .langsw { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--card); box-shadow: var(--shadow); }
+  .langsw button {
+    border: 0; background: transparent; color: var(--ink-2); font: inherit; font-size: 13.5px; font-weight: 650;
+    min-width: 48px; min-height: 36px; padding: 0 12px; border-radius: 999px; cursor: pointer;
+  }
+  .langsw button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+  .topbar + .event.on { margin-top: 10px; }
+
+  /* Target-role badge */
+  .target {
+    display: inline-block; margin: 0 0 12px; padding: 4px 10px; border-radius: 999px;
+    background: rgba(255,255,255,.14); color: #fff; font-size: 12.5px; font-weight: 650; letter-spacing: .02em;
+  }
+
+  /* Role-fit checklist */
+  .fit { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .fit li { display: flex; gap: 10px; align-items: flex-start; }
+  .fit .ck {
+    flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--accent-soft); color: var(--accent); margin-top: 1px;
+  }
+  .fit .ck svg { width: 13px; height: 13px; }
+  .fit b { display: block; font-size: 14.5px; font-weight: 650; line-height: 1.3; }
+  .fit span.e { display: block; font-size: 13.5px; color: var(--ink-2); line-height: 1.4; margin-top: 1px; }
+
+  @media print {
+    .topbar { display: none !important; }
+    .target { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .fit { gap: 6px; }
+    .fit li { break-inside: avoid; }
+    body.v-po { zoom: .93; }
+    body.v-po .fit { gap: 4px; }
+  }
 </style>
 </head>
-<body>
+<body class="v-main">
 <main class="wrap">
+
 
   <div class="event" id="event" role="status">
     <span aria-hidden="true">👋</span>
@@ -255,6 +297,7 @@
 
   <header class="hero reveal">
     <div class="hero-top">
+      
       <div class="hero-row">
         <img class="avatar" src="photo.jpg" width="108" height="108" alt="Portrait of Christodoulos Lykourinou">
         <div>
@@ -264,100 +307,52 @@
           <p class="print-only">chrislykour@gmail.com · linkedin.com/in/christodoulos-lykour · chrislyk.github.io</p>
         </div>
       </div>
-      <p class="pitch">I build <strong>LLM and RAG systems</strong> for mission-critical applications, with <strong>evaluation for reliability and factual grounding</strong>, and help move research prototypes towards operational maturity.</p>
+      <p class="pitch">I build <strong>agentic AI workflows and RAG systems</strong> for mission-critical applications, with <strong>evaluation for reliability and factual grounding</strong>, and help move research prototypes towards operational maturity.</p>
     </div>
     <nav class="ctas" aria-label="Contact">
-      <a class="btn primary" href="https://www.linkedin.com/in/christodoulos-lykour" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.06c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.77 2.5 4.77 5.75v5.7h-4v-5.05c0-1.2-.02-2.75-1.7-2.75-1.7 0-1.95 1.3-1.95 2.66v5.14h-4z"/></svg>
-        LinkedIn
-      </a>
-      <a class="btn" id="mail" href="mailto:chrislykour@gmail.com">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-        Email me
-      </a>
-      <a class="btn" href="christodoulos-lykourinou.vcf" type="text/vcard">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5.5 6.5-5.5s5.7 2.1 6.5 5.5"/><path d="M19 8v6M16 11h6"/></svg>
-        Save contact
-      </a>
-      <a class="btn" href="Christodoulos_Lykourinou_CV.pdf" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M12 12v6M9 15l3 3 3-3"/></svg>
-        CV (PDF)
-      </a>
+      <a class="btn primary" href="https://www.linkedin.com/in/christodoulos-lykour" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.06c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.77 2.5 4.77 5.75v5.7h-4v-5.05c0-1.2-.02-2.75-1.7-2.75-1.7 0-1.95 1.3-1.95 2.66v5.14h-4z"/></svg> LinkedIn</a>
+      <a class="btn js-mail" href="mailto:chrislykour@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg> Email me</a>
+      <a class="btn" href="christodoulos-lykourinou.vcf" type="text/vcard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5.5 6.5-5.5s5.7 2.1 6.5 5.5"/><path d="M19 8v6M16 11h6"/></svg> Save contact</a>
+<a class="btn" href="Christodoulos_Lykourinou_CV.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M12 12v6M9 15l3 3 3-3"/></svg> CV (PDF)</a>
     </nav>
   </header>
 
   <section aria-labelledby="h-glance">
     <h2 id="h-glance">At a glance</h2>
     <div class="glance">
-      <div class="tile">
-        <div class="k">Experience</div>
-        <div class="v">Since 2017</div>
-        <div class="s">Data engineering → cloud → ML &amp; GenAI</div>
-      </div>
-      <div class="tile">
-        <div class="k">Worked at</div>
-        <div class="v">Airbus · CERN · Accenture</div>
-        <div class="s">+ ProSiebenSat.1, Agile Robots, Urgrow</div>
-      </div>
-      <div class="tile">
-        <div class="k">Education</div>
-        <div class="v">M.Sc. TUM</div>
-        <div class="s">Data Engineering &amp; Analytics</div>
-      </div>
-      <div class="tile">
-        <div class="k">Languages</div>
-        <div class="v">Greek · English · German</div>
-        <div class="s">Native · C1 · B1 (in progress)</div>
-      </div>
+      <div class="tile"><div class="k">Experience</div><div class="v">Since 2017</div><div class="s">Data engineering → cloud → ML &amp; GenAI</div></div>
+      <div class="tile"><div class="k">Worked at</div><div class="v">Airbus · CERN · Accenture</div><div class="s">+ ProSiebenSat.1, Agile Robots, Urgrow</div></div>
+      <div class="tile"><div class="k">Education</div><div class="v">M.Sc. TUM</div><div class="s">Data Engineering &amp; Analytics</div></div>
+      <div class="tile"><div class="k">Languages</div><div class="v">Greek · English · German</div><div class="s">Native · C1 · B1 (in progress)</div></div>
     </div>
   </section>
-
   <section aria-labelledby="h-build">
     <h2 id="h-build">What I build</h2>
     <div class="card builds">
       <div class="build">
         <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v10H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg></div>
-        <div>
-          <h3>LLM &amp; RAG systems</h3>
-          <p>Backends that bring LLMs into mission-critical applications: document processing, vector retrieval and LLM inference for technical knowledge access.</p>
-        </div>
+        <div><h3>Agentic AI &amp; RAG systems</h3><p>Agentic AI workflows and backends that bring LLMs into mission-critical applications: document processing, vector retrieval and LLM inference for technical knowledge access.</p></div>
       </div>
       <div class="build">
         <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></div>
-        <div>
-          <h3>AI evaluation &amp; reliability</h3>
-          <p>Evaluation frameworks for AI reliability, factual grounding and system performance. Also investigating agentic workflows, enterprise AI assistants and local AI deployment.</p>
-        </div>
+        <div><h3>AI evaluation &amp; reliability</h3><p>Evaluation frameworks for AI reliability, factual grounding and system performance, plus research into enterprise AI assistants and local AI deployment.</p></div>
       </div>
       <div class="build">
         <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="18" r="2.2"/><circle cx="19" cy="18" r="2.2"/><path d="M11 7 6 16M13 7l5 9M7.2 18h9.6"/></svg></div>
-        <div>
-          <h3>Distributed &amp; federated learning</h3>
-          <p>Federated learning pipelines for distributed and edge environments; contributing to European research on swarm-based autonomous systems.</p>
-        </div>
+        <div><h3>Distributed &amp; federated learning</h3><p>Federated learning pipelines for distributed and edge environments; contributing to European research on swarm-based autonomous systems.</p></div>
       </div>
     </div>
   </section>
-
   <section aria-labelledby="h-exp">
     <h2 id="h-exp">Experience</h2>
-    <div class="card">
-      <ol class="tl">
+    <div class="card"><ol class="tl">
         <li class="now">
           <div class="when">Mar 2025 – present · Manching, DE</div>
           <div class="what">Mission Systems Machine Learning Engineer</div>
           <div class="org-n">Airbus Defence and Space</div>
           <details>
             <summary>Details</summary>
-            <ul>
-              <li>Design AI-driven backend systems integrating LLMs into mission-critical applications.</li>
-              <li>Develop RAG pipelines combining document processing, vector retrieval and LLM inference for technical knowledge access.</li>
-              <li>Develop evaluation frameworks for AI reliability, factual grounding and system performance.</li>
-              <li>Investigate agentic AI workflows, enterprise AI assistants and local AI deployment approaches.</li>
-              <li>Implement federated learning pipelines for distributed and edge environments; contribute to European research on swarm-based autonomous systems.</li>
-              <li>Contribute to prototype development, system integration and validation towards TRL 3–6.</li>
-              <li>Supervise and mentor students on AI research and engineering; contribute to technical roadmaps, project planning and technology assessment.</li>
-            </ul>
+            <ul><li>Design AI-driven backend systems integrating LLMs into mission-critical applications.</li><li>Develop RAG pipelines combining document processing, vector retrieval and LLM inference for technical knowledge access.</li><li>Develop evaluation frameworks for AI reliability, factual grounding and system performance.</li><li>Investigate agentic AI workflows, enterprise AI assistants and local AI deployment approaches.</li><li>Implement federated learning pipelines for distributed and edge environments; contribute to European research on swarm-based autonomous systems.</li><li>Contribute to prototype development, system integration and validation towards TRL 3–6.</li><li>Supervise and mentor students on AI research and engineering; contribute to technical roadmaps, project planning and technology assessment.</li></ul>
           </details>
         </li>
         <li>
@@ -366,11 +361,7 @@
           <div class="org-n">Airbus Defence and Space</div>
           <details>
             <summary>Details</summary>
-            <ul>
-              <li>Developed ML solutions for distributed environments (federated learning).</li>
-              <li>Applied probabilistic learning methods for robust model behaviour.</li>
-              <li>Contributed to end-to-end system design and implementation (Python, PyTorch).</li>
-            </ul>
+            <ul><li>Developed ML solutions for distributed environments (federated learning).</li><li>Applied probabilistic learning methods for robust model behaviour.</li><li>Contributed to end-to-end system design and implementation (Python, PyTorch).</li></ul>
           </details>
         </li>
         <li>
@@ -379,11 +370,7 @@
           <div class="org-n">ProSiebenSat.1 Media SE</div>
           <details>
             <summary>Details</summary>
-            <ul>
-              <li>Built and maintained data pipelines and backend services on AWS.</li>
-              <li>Implemented ML pipelines and evaluation workflows (MLflow, Metaflow).</li>
-              <li>Designed data processing systems using PySpark and SparkSQL.</li>
-            </ul>
+            <ul><li>Built and maintained data pipelines and backend services on AWS.</li><li>Implemented ML pipelines and evaluation workflows (MLflow, Metaflow).</li><li>Designed data processing systems using PySpark and SparkSQL.</li></ul>
           </details>
         </li>
         <li>
@@ -392,10 +379,7 @@
           <div class="org-n">Urgrow GmbH</div>
           <details>
             <summary>Details</summary>
-            <ul>
-              <li>Designed microservice-based data architectures and real-time pipelines.</li>
-              <li>Led a small team to implement scalable backend data solutions.</li>
-            </ul>
+            <ul><li>Designed microservice-based data architectures and real-time pipelines.</li><li>Led a small team to implement scalable backend data solutions.</li></ul>
           </details>
         </li>
         <li>
@@ -404,57 +388,28 @@
           <div class="org-n">Agile Robots SE (Cloud Data Engineer) · Accenture Greece (Data Engineer) · General Military Hospital (Database Administrator) · CERN (Technical Student)</div>
           <details>
             <summary>Details</summary>
-            <ul>
-              <li>Developed backend systems, data pipelines and distributed processing solutions (Python, Spark, Java).</li>
-            </ul>
+            <ul><li>Developed backend systems, data pipelines and distributed processing solutions (Python, Spark, Java).</li></ul>
           </details>
         </li>
-      </ol>
-    </div>
+      </ol></div>
   </section>
-
   <section aria-labelledby="h-skills">
     <h2 id="h-skills">Core skills</h2>
     <div class="card skills">
-      <div>
-        <div class="g">Generative AI</div>
-        <div class="chips"><span class="chip">LLMs</span><span class="chip">RAG</span><span class="chip">Agentic workflows</span><span class="chip">Document processing</span><span class="chip">Vector search</span><span class="chip">Model evaluation</span></div>
-      </div>
-      <div>
-        <div class="g">Machine learning</div>
-        <div class="chips"><span class="chip">PyTorch</span><span class="chip">TensorFlow</span><span class="chip">Federated learning</span><span class="chip">Probabilistic ML</span></div>
-      </div>
-      <div>
-        <div class="g">Software &amp; architecture</div>
-        <div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">Java</span><span class="chip">Spring</span><span class="chip">REST APIs</span><span class="chip">Microservices</span><span class="chip">Testing</span><span class="chip">Git</span><span class="chip">CI/CD</span></div>
-      </div>
-      <div>
-        <div class="g">Data &amp; infrastructure</div>
-        <div class="chips"><span class="chip">FAISS</span><span class="chip">Apache Spark</span><span class="chip">PySpark</span><span class="chip">SQL</span><span class="chip">NoSQL</span><span class="chip">AWS</span><span class="chip">Azure Functions</span><span class="chip">Containers</span><span class="chip">Distributed systems</span></div>
-      </div>
-      <div>
-        <div class="g">Technical coordination</div>
-        <div class="chips"><span class="chip">Student mentoring</span><span class="chip">Technology assessment</span><span class="chip">Technical planning</span></div>
-      </div>
+      <div><div class="g">Generative AI</div><div class="chips"><span class="chip">LLMs</span><span class="chip">RAG</span><span class="chip">Agentic workflows</span><span class="chip">Document processing</span><span class="chip">Vector search</span><span class="chip">Model evaluation</span></div></div>
+      <div><div class="g">Machine learning</div><div class="chips"><span class="chip">PyTorch</span><span class="chip">TensorFlow</span><span class="chip">Federated learning</span><span class="chip">Probabilistic ML</span></div></div>
+      <div><div class="g">Software &amp; architecture</div><div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">Java</span><span class="chip">Spring</span><span class="chip">REST APIs</span><span class="chip">Microservices</span><span class="chip">Testing</span><span class="chip">Git</span><span class="chip">CI/CD</span></div></div>
+      <div><div class="g">Data &amp; infrastructure</div><div class="chips"><span class="chip">FAISS</span><span class="chip">Apache Spark</span><span class="chip">PySpark</span><span class="chip">SQL</span><span class="chip">NoSQL</span><span class="chip">AWS</span><span class="chip">Azure Functions</span><span class="chip">Containers</span><span class="chip">Distributed systems</span></div></div>
+      <div><div class="g">Technical coordination</div><div class="chips"><span class="chip">Student mentoring</span><span class="chip">Technology assessment</span><span class="chip">Technical planning</span></div></div>
     </div>
   </section>
-
   <section aria-labelledby="h-edu">
     <h2 id="h-edu">Education</h2>
     <div class="card">
-      <div class="edu">
-        <h3>M.Sc. Data Engineering and Analytics</h3>
-        <div class="meta">Technical University of Munich (TUM) · Oct 2020 – Aug 2024</div>
-        <p>Focus: distributed systems, cloud computing, data engineering and mathematical foundations of AI. Thesis: <em>Lightweight Cloud Containers for Data Processing</em>. Research: quantifying the noisy-neighbours problem in the cloud.</p>
-      </div>
-      <div class="edu">
-        <h3>Bachelor in Information Technologies and Communications</h3>
-        <div class="meta">University of Piraeus, Greece · Sep 2012 – Jun 2018</div>
-        <p>Thesis: <em>Cleaning and Prediction of Trajectory Data</em>.</p>
-      </div>
+      <div class="edu"><h3>M.Sc. Data Engineering and Analytics</h3><div class="meta">Technical University of Munich (TUM) · Oct 2020 – Aug 2024</div><p>Focus: distributed systems, cloud computing, data engineering and mathematical foundations of AI. Thesis: <em>Lightweight Cloud Containers for Data Processing</em>. Research: quantifying the noisy-neighbours problem in the cloud.</p></div>
+      <div class="edu"><h3>Bachelor in Information Technologies and Communications</h3><div class="meta">University of Piraeus, Greece · Sep 2012 – Jun 2018</div><p>Thesis: <em>Cleaning and Prediction of Trajectory Data</em>.</p></div>
     </div>
   </section>
-
   <section aria-labelledby="h-lang">
     <h2 id="h-lang">Languages</h2>
     <div class="card langs">
@@ -466,7 +421,7 @@
 
   <footer>
     <nav class="ctas no-print" aria-label="Contact again">
-      <a class="btn primary" id="mail2" href="mailto:chrislykour@gmail.com">Email me</a>
+      <a class="btn primary js-mail" href="mailto:chrislykour@gmail.com">Email me</a>
       <button class="btn" id="share" type="button">Share this page</button>
     </nav>
     <div>chrislyk.github.io · Updated Nov 2026</div>
@@ -475,31 +430,39 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
   (function () {
-    var q = new URLSearchParams(location.search);
-    var ref = (q.get('r') || '').toLowerCase();
-    if (ref === 'rebrain') {
-      document.getElementById('event').classList.add('on');
-      var subj = encodeURIComponent('Rebrain Greece Munich: follow-up');
-      ['mail', 'mail2'].forEach(function (id) {
-        document.getElementById(id).href = 'mailto:chrislykour@gmail.com?subject=' + subj;
+    var CFG={url:'https://chrislyk.github.io/',subject:'Rebrain Greece Munich: follow-up',title:{en:'Christodoulos Lykourinou · AI R&D Engineer',el:'Christodoulos Lykourinou · AI R&D Engineer'},copied:{en:'Link copied',el:'Link copied'}};
+    var d = document.documentElement, q = new URLSearchParams(location.search);
+    function setLang(l, save) {
+      d.setAttribute('data-lang', l); d.lang = l; document.title = CFG.title[l];
+      document.querySelectorAll('[data-set-lang]').forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b.getAttribute('data-set-lang') === l));
       });
+      if (save) { try { localStorage.setItem('lang', l); } catch (e) {} }
     }
-    // Expand all details for print / PDF export
-    function openAll() { document.querySelectorAll('details').forEach(function (d) { d.open = true; }); }
+    setLang(d.getAttribute('data-lang') || 'en', false);
+    document.querySelectorAll('[data-set-lang]').forEach(function (b) {
+      b.addEventListener('click', function () { setLang(b.getAttribute('data-set-lang'), true); });
+    });
+
+    if ((q.get('r') || '').toLowerCase() === 'rebrain') {
+      document.getElementById('event').classList.add('on');
+    }
+    var subj = encodeURIComponent(CFG.subject);
+    document.querySelectorAll('.js-mail').forEach(function (a) { a.href = 'mailto:chrislykour@gmail.com?subject=' + subj; });
+
+    function openAll() { document.querySelectorAll('details').forEach(function (x) { x.open = true; }); }
     if (q.has('print')) openAll();
     window.addEventListener('beforeprint', openAll);
 
     var toast = document.getElementById('toast');
     function say(msg) { toast.textContent = msg; toast.classList.add('on'); setTimeout(function () { toast.classList.remove('on'); }, 1800); }
     document.getElementById('share').addEventListener('click', function () {
-      var url = 'https://chrislyk.github.io/';
+      var l = d.getAttribute('data-lang');
       if (navigator.share) {
-        navigator.share({ title: 'Christodoulos Lykourinou · AI R&D Engineer', url: url }).catch(function () {});
+        navigator.share({ title: CFG.title[l], url: CFG.url }).catch(function () {});
       } else if (navigator.clipboard) {
-        navigator.clipboard.writeText(url).then(function () { say('Link copied'); });
-      } else {
-        say(url);
-      }
+        navigator.clipboard.writeText(CFG.url).then(function () { say(CFG.copied[l]); });
+      } else { say(CFG.url); }
     });
   })();
 </script>
