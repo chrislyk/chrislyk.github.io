@@ -290,11 +290,6 @@
 <main class="wrap">
 
 
-  <div class="event" id="event" role="status">
-    <span aria-hidden="true">👋</span>
-    <span>Great to meet you at <b>Rebrain Greece Munich</b>. Here's the 30-second version.</span>
-  </div>
-
   <header class="hero reveal">
     <div class="hero-top">
       
@@ -444,9 +439,6 @@
       b.addEventListener('click', function () { setLang(b.getAttribute('data-set-lang'), true); });
     });
 
-    if ((q.get('r') || '').toLowerCase() === 'rebrain') {
-      document.getElementById('event').classList.add('on');
-    }
     var subj = encodeURIComponent(CFG.subject);
     document.querySelectorAll('.js-mail').forEach(function (a) { a.href = 'mailto:chrislykour@gmail.com?subject=' + subj; });
 
